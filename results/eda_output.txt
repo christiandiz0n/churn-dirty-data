@@ -1,0 +1,57 @@
+rows, cols: (10000, 13)
+churn rate: 20.4%
+missing cells: 0
+duplicate customer_id: 0
+zero balance share: 36.2%
+
+churn rate by geography (%):
+ geography
+France     16.2
+Germany    32.4
+Spain      16.7
+
+churn rate by gender (%):
+ gender
+Female    25.1
+Male      16.5
+
+churn rate by active member (%):
+ is_active_member
+0    26.9
+1    14.3
+
+churn rate by num_of_products (%) and counts:
+                  mean  size
+num_of_products             
+1                 27.7  5084
+2                  7.6  4590
+3                 82.7   266
+4                100.0    60
+
+churn rate by age band (%):
+ age_band
+18-30     7.5
+31-40    12.1
+41-50    34.0
+51-60    56.2
+61+      24.8
+
+median age churned vs stayed: {0: 36.0, 1: 45.0}
+
+balance zero share by geography (%):
+ geography
+France     48.2
+Germany     0.0
+Spain      48.4
+
+correlation with exited:
+ is_active_member   -0.156
+num_of_products    -0.048
+credit_score       -0.027
+tenure             -0.014
+has_cr_card        -0.007
+estimated_salary    0.012
+balance             0.119
+age                 0.285
+
+figures written: ['fig1_class_balance.png', 'fig2_churn_by_age.png', 'fig3_churn_by_geo_products.png', 'fig4_balance_hist.png']

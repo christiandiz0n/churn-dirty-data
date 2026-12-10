@@ -1,0 +1,6 @@
+seed 0 done, 16s elapsed
+seed 1 done, 33s elapsed
+seed 2 done, 51s elapsed
+seed 3 done, 67s elapsed
+seed 4 done, 83s elapsed
+rows in results: 315
