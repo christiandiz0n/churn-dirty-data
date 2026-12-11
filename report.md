@@ -1,8 +1,8 @@
 # How Much Does Dirty Data Hurt a Churn Model? SQL Cleaning vs. Python Cleaning
 
-Christian Dizon. CS 210, Data Management for Data Science, Rutgers University. Final report, December 2026.
+Christian Dizon, CS 210, Data Management for Data Science
 
-Code and run instructions: <https://github.com/christiandiz0n/cs210-churn-data>
+Code: <https://github.com/christiandiz0n/cs210-churn-data>
 
 ## INTRODUCTION AND RESEARCH QUESTIONS:
 
