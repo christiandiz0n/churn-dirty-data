@@ -1,0 +1,27 @@
+seed 0 done
+seed 1 done
+seed 2 done
+seed 3 done
+seed 4 done
+
+PR-AUC WITH 20% DUPLICATES: plain K-fold CV vs GroupKFold CV vs the real test set (mean of 5 seeds)
+               kfold_cv  groupkfold_cv   test
+model                                        
+grad_boost        0.748          0.690  0.696
+logreg            0.468          0.467  0.481
+random_forest     0.792          0.663  0.672
+
+TUNED (GroupKFold) vs DEFAULT SETTINGS on the clean test set (mean of 5 seeds)
+               test_f1  test_pr_auc  default_f1  default_pr_auc
+model                                                          
+grad_boost       0.584        0.711       0.590           0.697
+logreg           0.307        0.480       0.307           0.480
+random_forest    0.551        0.688       0.571           0.671
+
+chosen settings (count over 5 seeds):
+model          best_params                                  
+grad_boost     {'learning_rate': 0.05, 'max_leaf_nodes': 15}    5
+logreg         {'C': 1.0}                                       2
+               {'C': 10.0}                                      3
+random_forest  {'min_samples_leaf': 10}                         3
+               {'min_samples_leaf': 5}                          2

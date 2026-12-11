@@ -1,6 +1,13 @@
-seed 0 done, 16s elapsed
-seed 1 done, 33s elapsed
-seed 2 done, 51s elapsed
-seed 3 done, 67s elapsed
-seed 4 done, 83s elapsed
-rows in results: 315
+seed 0 done, 24s elapsed
+seed 1 done, 49s elapsed
+seed 2 done, 74s elapsed
+seed 3 done, 99s elapsed
+seed 4 done, 124s elapsed
+rows in results: 600
+
+SQL vs Python cleaned training data identical (versions x seeds):
+                            identical  compared
+sql        python                              
+sql_case   py_map                  15        15
+sql_dedup  py_dedup                15        15
+sql_median py_group_median         20        20

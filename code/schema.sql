@@ -1,3 +1,6 @@
+-- Schema for the dirty-data experiments (PostgreSQL 16).
+-- Constraints live on the clean and cleaned tables. The dirty table has none on purpose,
+-- so it can hold bad rows. Rows that a cleaning step rejects go to customers_quarantine.
 DROP TABLE IF EXISTS results, customers_quarantine, customers_cleaned, customers_dirty,
                      splits, versions, customers_clean CASCADE;
 
@@ -17,17 +20,20 @@ CREATE TABLE customers_clean (
     exited            SMALLINT      NOT NULL CHECK (exited IN (0, 1))
 );
 
+-- One row per dirty version: which error, how it was injected, and how much.
 CREATE TABLE versions (
     version_id  SERIAL PRIMARY KEY,
     error_type  TEXT    NOT NULL CHECK (error_type IN ('missing', 'duplicate', 'format', 'label')),
-    mechanism   TEXT    NOT NULL,
-    amount      NUMERIC NOT NULL,
-    gen_seed    INT     NOT NULL,
+    mechanism   TEXT    NOT NULL,           -- e.g. random_row, exact_copy, random_flip
+    amount      NUMERIC NOT NULL,           -- fraction of training rows affected
     UNIQUE (error_type, mechanism, amount)
 );
 
+-- Dirty training rows per version and split seed, with no constraints.
+-- row_id keeps injected copies apart (a duplicate has the same customer_id, new row_id).
 CREATE TABLE customers_dirty (
     version_id        INT NOT NULL REFERENCES versions(version_id),
+    seed              INT NOT NULL,
     row_id            INT NOT NULL,
     customer_id       INT,
     surname           TEXT,
@@ -42,10 +48,11 @@ CREATE TABLE customers_dirty (
     is_active_member  SMALLINT,
     estimated_salary  NUMERIC(12,2),
     exited            SMALLINT,
-    PRIMARY KEY (version_id, row_id)
+    PRIMARY KEY (version_id, seed, row_id)
 );
-CREATE INDEX idx_dirty_customer ON customers_dirty (version_id, customer_id);
+CREATE INDEX idx_dirty_customer ON customers_dirty (version_id, seed, customer_id);
 
+-- Train/test assignment for each seed. The test rows are never made dirty.
 CREATE TABLE splits (
     seed        INT NOT NULL,
     customer_id INT NOT NULL REFERENCES customers_clean(customer_id),
@@ -53,6 +60,7 @@ CREATE TABLE splits (
     PRIMARY KEY (seed, customer_id)
 );
 
+-- Output of the SQL cleaning steps. Same constraints as customers_clean, so only valid rows get in.
 CREATE TABLE customers_cleaned (
     version_id        INT NOT NULL REFERENCES versions(version_id),
     method            TEXT NOT NULL,
@@ -73,6 +81,7 @@ CREATE TABLE customers_cleaned (
     PRIMARY KEY (version_id, method, seed, row_id)
 );
 
+-- Rows a cleaning step removed instead of fixing (unmappable values, flagged labels).
 CREATE TABLE customers_quarantine (
     version_id  INT  NOT NULL,
     method      TEXT NOT NULL,
@@ -82,6 +91,7 @@ CREATE TABLE customers_quarantine (
     PRIMARY KEY (version_id, method, seed, row_id)
 );
 
+-- One row per (version, cleaning method, model, seed). version_id NULL = clean baseline.
 CREATE TABLE results (
     result_id   SERIAL PRIMARY KEY,
     version_id  INT REFERENCES versions(version_id),
@@ -90,6 +100,8 @@ CREATE TABLE results (
     seed        INT  NOT NULL,
     n_train     INT  NOT NULL,
     f1          DOUBLE PRECISION,
+    precision   DOUBLE PRECISION,           -- at the 0.5 threshold, like f1
+    recall      DOUBLE PRECISION,
     roc_auc     DOUBLE PRECISION,
     pr_auc      DOUBLE PRECISION,
     clean_secs  DOUBLE PRECISION

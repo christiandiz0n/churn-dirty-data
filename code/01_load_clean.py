@@ -1,3 +1,4 @@
+"""Create the schema, load the Kaggle CSV into customers_clean, and store 5 seeded 80/20 splits."""
 import io
 import pathlib
 import sys
@@ -6,10 +7,10 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from lib import SEEDS, connect
+from lib import ROOT, SEEDS, connect
 
 HERE = pathlib.Path(__file__).parent
-CSV = HERE.parent / "data" / "Churn_Modelling.csv"
+CSV = ROOT / "data" / "Churn_Modelling.csv"
 
 df = pd.read_csv(CSV)
 df = df.rename(columns={
@@ -28,6 +29,7 @@ with connect() as conn:
     with conn.cursor().copy(f"COPY customers_clean ({', '.join(cols)}) FROM STDIN WITH CSV") as cp:
         cp.write(buf.getvalue())
 
+    # stratified so every test set keeps the 20.4% churn rate; the same test customers are used by every method
     rows = []
     for seed in SEEDS:
         train_ids, test_ids = train_test_split(

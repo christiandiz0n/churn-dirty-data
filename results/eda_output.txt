@@ -54,4 +54,18 @@ estimated_salary    0.012
 balance             0.119
 age                 0.285
 
-figures written: ['fig1_class_balance.png', 'fig2_churn_by_age.png', 'fig3_churn_by_geo_products.png', 'fig4_balance_hist.png']
+chi-square tests, churn vs category:
+  geography         chi2=   301.3  dof=2  p=3.8e-66  cramers_v=0.174
+  gender            chi2=   112.9  dof=1  p=2.2e-26  cramers_v=0.106
+  is_active_member  chi2=   243.0  dof=1  p=8.8e-55  cramers_v=0.156
+  has_cr_card       chi2=     0.5  dof=1  p=0.49  cramers_v=0.007
+  num_of_products   chi2=  1503.6  dof=3  p=<1e-300  cramers_v=0.388
+
+Mann-Whitney U tests, churned vs stayed (medians):
+  age               churned=      45.0  stayed=      36.0  p=3.2e-230
+  balance           churned=  109349.3  stayed=   92072.7  p=1.1e-28
+  credit_score      churned=     646.0  stayed=     653.0  p=0.02
+  estimated_salary  churned=  102460.8  stayed=   99645.0  p=0.23
+  tenure            churned=       5.0  stayed=       5.0  p=0.16
+
+figures written: 4 EDA figures

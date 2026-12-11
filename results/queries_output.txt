@@ -1,0 +1,143 @@
+Q1: Size of each table, and train/test counts per split seed
+ seed  train_rows  test_rows  clean_rows
+    0        8000       2000       10000
+    1        8000       2000       10000
+    2        8000       2000       10000
+    3        8000       2000       10000
+    4        8000       2000       10000
+
+Q2: Churn rate by country and gender, for customers under 40 vs 40 and over (filter + aggregation)
+geography gender  customers  churn_pct  churn_pct_under_40  churn_pct_40_plus
+  Germany Female       1193       37.6                22.0               54.7
+  Germany   Male       1316       27.8                13.1               46.9
+    Spain Female       1089       21.2                11.7               34.4
+   France Female       2261       20.3                 9.5               37.2
+    Spain   Male       1388       13.1                 6.9               23.5
+   France   Male       2753       12.7                 5.6               24.9
+
+Q3: Rows stored per dirty version (mean over seeds), joined to the version description
+error_type  amount  seeds  dirty_rows_per_seed  rows_with_null_per_seed  extra_copies_per_seed
+ duplicate    0.05      5                 8400                        0                    400
+ duplicate    0.10      5                 8800                        0                    800
+ duplicate    0.20      5                 9600                        0                   1600
+    format    0.05      5                 8000                        0                      0
+    format    0.10      5                 8000                        0                      0
+    format    0.20      5                 8000                        0                      0
+     label    0.02      5                 8000                        0                      0
+     label    0.05      5                 8000                        0                      0
+     label    0.10      5                 8000                        0                      0
+   missing    0.05      5                 8000                      400                      0
+   missing    0.10      5                 8000                      800                      0
+   missing    0.20      5                 8000                     1600                      0
+   missing    0.30      5                 8000                     2400                      0
+
+Q4: Mean F1 and PR-AUC by error type, amount and cleaning method (results joined to versions)
+error_type  amount          method  mean_f1  mean_pr_auc  runs
+ duplicate    0.05            none    0.489        0.616    15
+ duplicate    0.05        py_dedup    0.489        0.616    15
+ duplicate    0.05       sql_dedup    0.489        0.616    15
+ duplicate    0.10            none    0.492        0.615    15
+ duplicate    0.10        py_dedup    0.489        0.616    15
+ duplicate    0.10       sql_dedup    0.489        0.616    15
+ duplicate    0.20            none    0.487        0.616    15
+ duplicate    0.20        py_dedup    0.489        0.616    15
+ duplicate    0.20       sql_dedup    0.489        0.616    15
+    format    0.05            none    0.484        0.614    15
+    format    0.05          py_map    0.489        0.616    15
+    format    0.05        sql_case    0.489        0.616    15
+    format    0.10            none    0.486        0.617    15
+    format    0.10          py_map    0.489        0.616    15
+    format    0.10        sql_case    0.489        0.616    15
+    format    0.20            none    0.484        0.615    15
+    format    0.20          py_map    0.489        0.616    15
+    format    0.20        sql_case    0.489        0.616    15
+     label    0.02   cleanlab_drop    0.520        0.616    15
+     label    0.02            none    0.484        0.613    15
+     label    0.05   cleanlab_drop    0.518        0.615    15
+     label    0.05            none    0.479        0.607    15
+     label    0.10   cleanlab_drop    0.518        0.610    15
+     label    0.10            none    0.469        0.592    15
+   missing    0.05         py_drop    0.489        0.618    15
+   missing    0.05 py_group_median    0.487        0.616    15
+   missing    0.05    py_mean_mode    0.489        0.617    15
+   missing    0.05      sql_median    0.487        0.616    15
+   missing    0.10         py_drop    0.489        0.616    15
+   missing    0.10 py_group_median    0.487        0.617    15
+   missing    0.10    py_mean_mode    0.491        0.616    15
+   missing    0.10      sql_median    0.487        0.617    15
+   missing    0.20         py_drop    0.487        0.615    15
+   missing    0.20 py_group_median    0.488        0.614    15
+   missing    0.20    py_mean_mode    0.491        0.615    15
+   missing    0.20      sql_median    0.488        0.614    15
+   missing    0.30         py_drop    0.483        0.612    15
+   missing    0.30 py_group_median    0.486        0.614    15
+   missing    0.30    py_mean_mode    0.488        0.616    15
+   missing    0.30      sql_median    0.486        0.614    15
+
+Q5: Mean change vs the clean baseline of the same model and seed, per error type, method and model
+error_type          method         model  mean_d_f1  mean_d_pr_auc  worst_d_f1
+ duplicate            none    grad_boost    -0.0029        -0.0018     -0.0194
+ duplicate            none        logreg     0.0002         0.0000     -0.0076
+ duplicate            none random_forest     0.0029         0.0004     -0.0129
+ duplicate        py_dedup    grad_boost     0.0000         0.0000      0.0000
+ duplicate        py_dedup        logreg     0.0000         0.0000      0.0000
+ duplicate        py_dedup random_forest     0.0000         0.0000      0.0000
+ duplicate       sql_dedup    grad_boost     0.0000         0.0000      0.0000
+ duplicate       sql_dedup        logreg     0.0000         0.0000      0.0000
+ duplicate       sql_dedup random_forest     0.0000         0.0000      0.0000
+    format            none    grad_boost    -0.0042         0.0001     -0.0260
+    format            none        logreg    -0.0005         0.0001     -0.0110
+    format            none random_forest    -0.0086        -0.0023     -0.0233
+    format          py_map    grad_boost     0.0000         0.0000      0.0000
+    format          py_map        logreg     0.0000         0.0000      0.0000
+    format          py_map random_forest     0.0000         0.0000      0.0000
+    format        sql_case    grad_boost     0.0000         0.0000      0.0000
+    format        sql_case        logreg     0.0000         0.0000      0.0000
+    format        sql_case random_forest     0.0000         0.0000      0.0000
+     label   cleanlab_drop    grad_boost     0.0169        -0.0006     -0.0030
+     label   cleanlab_drop        logreg     0.0446        -0.0007      0.0243
+     label   cleanlab_drop random_forest     0.0265        -0.0053     -0.0055
+     label            none    grad_boost    -0.0093        -0.0146     -0.0226
+     label            none        logreg    -0.0239        -0.0040     -0.0496
+     label            none random_forest    -0.0024        -0.0179     -0.0287
+   missing         py_drop    grad_boost    -0.0029        -0.0046     -0.0202
+   missing         py_drop        logreg    -0.0034        -0.0007     -0.0244
+   missing         py_drop random_forest    -0.0004         0.0024     -0.0244
+   missing py_group_median    grad_boost    -0.0051        -0.0007     -0.0167
+   missing py_group_median        logreg    -0.0006        -0.0011     -0.0091
+   missing py_group_median random_forest     0.0000        -0.0005     -0.0297
+   missing    py_mean_mode    grad_boost    -0.0013         0.0002     -0.0221
+   missing    py_mean_mode        logreg    -0.0001        -0.0011     -0.0099
+   missing    py_mean_mode random_forest     0.0032         0.0002     -0.0183
+   missing      sql_median    grad_boost    -0.0051        -0.0007     -0.0167
+   missing      sql_median        logreg    -0.0006        -0.0011     -0.0091
+   missing      sql_median random_forest     0.0000        -0.0005     -0.0297
+
+Q6: SQL vs Python cleaning time (one row per cleaning run, so take one model only)
+error_type          method         engine  mean_ms  max_ms
+ duplicate        py_dedup         Python      0.6     1.0
+ duplicate       sql_dedup            SQL     59.5    72.3
+    format          py_map         Python      3.8     4.5
+    format        sql_case            SQL     66.6    71.2
+     label   cleanlab_drop cleanlab + SQL   1421.8  1845.4
+   missing         py_drop         Python      2.2     3.4
+   missing py_group_median         Python     22.7    27.0
+   missing    py_mean_mode         Python      2.3     3.3
+   missing      sql_median            SQL     66.6    77.3
+
+Q7: How well cleanlab found the flipped labels (quarantine joined to dirty and clean rows)
+ amount  flipped  flagged  precision  recall
+   0.02    160.0    848.0      0.133   0.706
+   0.05    400.0   1031.0      0.294   0.757
+   0.10    800.0   1281.0      0.455   0.729
+
+Q8: Quarantined rows by cleaning method and reason
+       method      reason  rows  dirty_versions
+cleanlab_drop label_issue 15799              15
+
+Q9: Class make-up of the rows cleanlab flagged, and the churn rate left after dropping them
+ amount  train_churn_pct  flagged  flagged_labelled_churn  flagged_labelled_churn_pct  flagged_truly_churn_pct  kept_rows  kept_churn_pct
+   0.02             21.6    848.0                   538.0                        63.5                     53.4     7152.0            16.6
+   0.05             23.3   1031.0                   698.0                        67.7                     46.0     6969.0            16.8
+   0.10             26.3   1281.0                   910.0                        71.0                     37.3     6719.0            17.8
+

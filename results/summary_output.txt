@@ -1,81 +1,193 @@
+SEED-TO-SEED SPREAD ON CLEAN DATA (std over 5 seeds):
+                  f1  pr_auc
+model                       
+grad_boost     0.019   0.015
+logreg         0.010   0.020
+random_forest  0.026   0.012
+
 MEAN CHANGE vs CLEAN BASELINE (F1, PR-AUC), per model:
-                                     d_f1                            d_pr                     
-model                          grad_boost logreg random_forest grad_boost logreg random_forest
-error_type method       amount                                                                
-duplicate  none         0.05        0.003 -0.000        -0.000      0.000  0.000        -0.001
-                        0.10       -0.008 -0.001         0.002     -0.003  0.000        -0.004
-                        0.20       -0.007  0.003         0.005     -0.002 -0.001        -0.003
-           py_dedup     0.05        0.000  0.000         0.000      0.000  0.000         0.000
-                        0.10        0.000  0.000         0.000      0.000  0.000         0.000
-                        0.20        0.000  0.000         0.000      0.000  0.000         0.000
-           sql_dedup    0.05        0.000  0.000         0.002      0.000  0.000        -0.002
-                        0.10        0.000  0.000         0.002      0.000  0.000        -0.002
-                        0.20        0.000  0.000         0.002      0.000  0.000        -0.002
-missing    py_drop      0.05       -0.003 -0.005         0.000     -0.001 -0.000         0.003
-                        0.10       -0.006 -0.000         0.007     -0.005  0.002        -0.004
-                        0.20       -0.011  0.001        -0.001     -0.005 -0.002        -0.000
-                        0.30       -0.012  0.005        -0.008     -0.010 -0.003        -0.005
-           py_mean_mode 0.05       -0.007  0.001         0.008     -0.001 -0.000         0.004
-                        0.10       -0.006  0.001         0.002      0.001 -0.001        -0.001
-                        0.20       -0.007  0.001         0.008     -0.001 -0.001         0.001
-                        0.30       -0.001 -0.003         0.006     -0.000 -0.003        -0.007
-           sql_median   0.05       -0.006  0.001         0.002     -0.000 -0.000        -0.004
-                        0.10       -0.003 -0.000         0.006     -0.000 -0.001        -0.003
-                        0.20       -0.004 -0.003         0.000      0.001 -0.001        -0.006
-                        0.30       -0.001 -0.003         0.008     -0.001 -0.003        -0.004
+                                        d_f1                            d_pr                     
+model                             grad_boost logreg random_forest grad_boost logreg random_forest
+error_type method          amount                                                                
+duplicate  none            0.05       -0.003  0.000         0.003      0.000  0.000         0.000
+                           0.10        0.001 -0.002         0.008     -0.004 -0.001         0.000
+                           0.20       -0.007  0.002        -0.002     -0.002  0.001         0.001
+           py_dedup        0.05        0.000  0.000         0.000      0.000  0.000         0.000
+                           0.10        0.000  0.000         0.000      0.000  0.000         0.000
+                           0.20        0.000  0.000         0.000      0.000  0.000         0.000
+           sql_dedup       0.05        0.000  0.000         0.000      0.000  0.000         0.000
+                           0.10        0.000  0.000         0.000      0.000  0.000         0.000
+                           0.20        0.000  0.000         0.000      0.000  0.000         0.000
+format     none            0.05       -0.005 -0.001        -0.009     -0.001  0.000        -0.004
+                           0.10       -0.004 -0.001        -0.004      0.003  0.000        -0.001
+                           0.20       -0.003  0.000        -0.013     -0.001 -0.000        -0.002
+           py_map          0.05        0.000  0.000         0.000      0.000  0.000         0.000
+                           0.10        0.000  0.000         0.000      0.000  0.000         0.000
+                           0.20        0.000  0.000         0.000      0.000  0.000         0.000
+           sql_case        0.05        0.000  0.000         0.000      0.000  0.000         0.000
+                           0.10        0.000  0.000         0.000      0.000  0.000         0.000
+                           0.20        0.000  0.000         0.000      0.000  0.000         0.000
+label      cleanlab_drop   0.02        0.019  0.041         0.032      0.003  0.001        -0.003
+                           0.05        0.014  0.048         0.024      0.000  0.001        -0.004
+                           0.10        0.018  0.045         0.023     -0.005 -0.004        -0.009
+           none            0.02       -0.007 -0.007        -0.001     -0.006 -0.001        -0.003
+                           0.05       -0.008 -0.024         0.000     -0.011 -0.003        -0.015
+                           0.10       -0.013 -0.041        -0.007     -0.027 -0.009        -0.036
+missing    py_drop         0.05       -0.003  0.001         0.001     -0.001  0.000         0.006
+                           0.10       -0.001 -0.000         0.002     -0.000 -0.000         0.000
+                           0.20       -0.003 -0.002        -0.002     -0.007 -0.000         0.003
+                           0.30       -0.005 -0.012        -0.002     -0.009 -0.003         0.000
+           py_group_median 0.05       -0.006  0.000        -0.000     -0.000 -0.000         0.000
+                           0.10       -0.005 -0.001         0.000      0.001 -0.001         0.004
+                           0.20       -0.003 -0.001         0.002     -0.003 -0.002        -0.003
+                           0.30       -0.006 -0.001        -0.002     -0.000 -0.002        -0.003
+           py_mean_mode    0.05       -0.005 -0.000         0.004     -0.001 -0.000         0.003
+                           0.10        0.000  0.000         0.005      0.001 -0.001        -0.001
+                           0.20        0.001 -0.002         0.007     -0.002 -0.002         0.000
+                           0.30       -0.001  0.002        -0.004      0.002 -0.001        -0.002
+           sql_median      0.05       -0.006  0.000        -0.000     -0.000 -0.000         0.000
+                           0.10       -0.005 -0.001         0.000      0.001 -0.001         0.004
+                           0.20       -0.003 -0.001         0.002     -0.003 -0.002        -0.003
+                           0.30       -0.006 -0.001        -0.002     -0.000 -0.002        -0.003
 
 MEAN n_train:
-error_type  method        amount
-duplicate   none          0.05      8400.0
-                          0.10      8800.0
-                          0.20      9600.0
-            py_dedup      0.05      8000.0
-                          0.10      8000.0
-                          0.20      8000.0
-            sql_dedup     0.05      8000.0
-                          0.10      8000.0
-                          0.20      8000.0
-missing     py_drop       0.05      7600.0
-                          0.10      7200.0
-                          0.20      6400.0
-                          0.30      5600.0
-            py_mean_mode  0.05      8000.0
-                          0.10      8000.0
-                          0.20      8000.0
-                          0.30      8000.0
-            sql_median    0.05      8000.0
-                          0.10      8000.0
-                          0.20      8000.0
-                          0.30      8000.0
+error_type  method           amount
+duplicate   none             0.05      8400.0
+                             0.10      8800.0
+                             0.20      9600.0
+            py_dedup         0.05      8000.0
+                             0.10      8000.0
+                             0.20      8000.0
+            sql_dedup        0.05      8000.0
+                             0.10      8000.0
+                             0.20      8000.0
+format      none             0.05      8000.0
+                             0.10      8000.0
+                             0.20      8000.0
+            py_map           0.05      8000.0
+                             0.10      8000.0
+                             0.20      8000.0
+            sql_case         0.05      8000.0
+                             0.10      8000.0
+                             0.20      8000.0
+label       cleanlab_drop    0.02      7152.0
+                             0.05      6969.0
+                             0.10      6719.0
+            none             0.02      8000.0
+                             0.05      8000.0
+                             0.10      8000.0
+missing     py_drop          0.05      7600.0
+                             0.10      7200.0
+                             0.20      6400.0
+                             0.30      5600.0
+            py_group_median  0.05      8000.0
+                             0.10      8000.0
+                             0.20      8000.0
+                             0.30      8000.0
+            py_mean_mode     0.05      8000.0
+                             0.10      8000.0
+                             0.20      8000.0
+                             0.30      8000.0
+            sql_median       0.05      8000.0
+                             0.10      8000.0
+                             0.20      8000.0
+                             0.30      8000.0
 
 CLEANING SECONDS (mean over seeds):
-error_type  method        amount
-duplicate   none          0.05      0.0010
-                          0.10      0.0013
-                          0.20      0.0011
-            py_dedup      0.05      0.0015
-                          0.10      0.0015
-                          0.20      0.0018
-            sql_dedup     0.05      0.0648
-                          0.10      0.0671
-                          0.20      0.0592
-missing     py_drop       0.05      0.0037
-                          0.10      0.0036
-                          0.20      0.0033
-                          0.30      0.0038
-            py_mean_mode  0.05      0.0055
-                          0.10      0.0045
-                          0.20      0.0041
-                          0.30      0.0041
-            sql_median    0.05      0.0747
-                          0.10      0.0821
-                          0.20      0.0673
-                          0.30      0.0611
+error_type  method           amount
+duplicate   none             0.05      0.0007
+                             0.10      0.0009
+                             0.20      0.0007
+            py_dedup         0.05      0.0006
+                             0.10      0.0006
+                             0.20      0.0006
+            sql_dedup        0.05      0.0648
+                             0.10      0.0570
+                             0.20      0.0567
+format      none             0.05      0.0007
+                             0.10      0.0008
+                             0.20      0.0012
+            py_map           0.05      0.0037
+                             0.10      0.0038
+                             0.20      0.0040
+            sql_case         0.05      0.0678
+                             0.10      0.0672
+                             0.20      0.0648
+label       cleanlab_drop    0.02      1.4642
+                             0.05      1.4367
+                             0.10      1.3646
+            none             0.02      0.0007
+                             0.05      0.0007
+                             0.10      0.0007
+missing     py_drop          0.05      0.0020
+                             0.10      0.0021
+                             0.20      0.0025
+                             0.30      0.0025
+            py_group_median  0.05      0.0232
+                             0.10      0.0221
+                             0.20      0.0225
+                             0.30      0.0228
+            py_mean_mode     0.05      0.0024
+                             0.10      0.0024
+                             0.20      0.0023
+                             0.30      0.0022
+            sql_median       0.05      0.0700
+                             0.10      0.0655
+                             0.20      0.0656
+                             0.30      0.0654
 
-Wilcoxon sql_median vs py_mean_mode on f1: n=60, mean diff=-0.0004, share identical=0.10, p=0.773
+PAIRED WILCOXON TESTS (mean diff = first minus second):
+  sql_median     vs py_group_median f1    : identical in all 60 pairs
+  sql_median     vs py_group_median pr_auc: identical in all 60 pairs
+  sql_median     vs py_mean_mode    f1    : n= 60  mean diff=-0.0025  share identical=0.05  p=0.0432
+  sql_median     vs py_mean_mode    pr_auc: n= 60  mean diff=-0.0006  share identical=0.00  p=0.176
+  sql_median     vs py_drop         f1    : n= 60  mean diff=+0.0003  share identical=0.02  p=0.827
+  sql_median     vs py_drop         pr_auc: n= 60  mean diff=+0.0002  share identical=0.00  p=0.895
+  sql_dedup      vs py_dedup        f1    : identical in all 45 pairs
+  sql_dedup      vs py_dedup        pr_auc: identical in all 45 pairs
+  sql_case       vs py_map          f1    : identical in all 45 pairs
+  sql_case       vs py_map          pr_auc: identical in all 45 pairs
+  py_dedup       vs none            f1    : n= 45  mean diff=-0.0001  share identical=0.02  p=0.963
+  py_dedup       vs none            pr_auc: n= 45  mean diff=+0.0004  share identical=0.00  p=0.324
+  cleanlab_drop  vs none            f1    : n= 45  mean diff=+0.0412  share identical=0.00  p=5.68e-14
+  cleanlab_drop  vs none            pr_auc: n= 45  mean diff=+0.0100  share identical=0.00  p=2.29e-09
+  py_map         vs none            f1    : n= 45  mean diff=+0.0044  share identical=0.07  p=0.0166
+  py_map         vs none            pr_auc: n= 45  mean diff=+0.0007  share identical=0.00  p=0.453
 
-Wilcoxon sql_median vs py_mean_mode on pr_auc: n=60, mean diff=-0.0011, share identical=0.00, p=0.286
+WRONG LABELS: test-set precision and recall at the 0.5 threshold (mean of 5 seeds)
+                                    precision  recall     f1  pr_auc
+model         amount method                                         
+grad_boost    0.00   clean              0.758   0.483  0.590   0.697
+              0.02   cleanlab_drop      0.703   0.537  0.609   0.700
+                     none               0.745   0.479  0.582   0.691
+              0.05   cleanlab_drop      0.683   0.541  0.603   0.698
+                     none               0.744   0.479  0.582   0.686
+              0.10   cleanlab_drop      0.686   0.545  0.608   0.692
+                     none               0.715   0.484  0.577   0.670
+logreg        0.00   clean              0.594   0.207  0.307   0.480
+              0.02   cleanlab_drop      0.572   0.250  0.347   0.481
+                     none               0.598   0.200  0.300   0.479
+              0.05   cleanlab_drop      0.584   0.255  0.355   0.480
+                     none               0.616   0.184  0.283   0.477
+              0.10   cleanlab_drop      0.567   0.255  0.351   0.476
+                     none               0.611   0.170  0.265   0.471
+random_forest 0.00   clean              0.757   0.459  0.571   0.671
+              0.02   cleanlab_drop      0.738   0.511  0.604   0.668
+                     none               0.759   0.458  0.570   0.668
+              0.05   cleanlab_drop      0.725   0.506  0.596   0.667
+                     none               0.753   0.461  0.572   0.656
+              0.10   cleanlab_drop      0.717   0.507  0.594   0.662
+                     none               0.720   0.465  0.564   0.636
 
-Wilcoxon sql_dedup vs py_dedup on f1: n=45, mean diff=0.0008, share identical=0.93, p=0.0833
+H3, RANDOM FOREST vs LOGISTIC REGRESSION: paired difference in the CHANGE vs clean
+(positive = random forest lost less), uncleaned dirty data only:
+  missing   (py_drop) d_f1: n=20  RF mean=-0.0004  LR mean=-0.0034  p=0.33
+  missing   (py_drop) d_pr: n=20  RF mean=+0.0024  LR mean=-0.0007  p=0.0441
+  duplicate (none   ) d_f1: n=15  RF mean=+0.0029  LR mean=+0.0002  p=0.359
+  duplicate (none   ) d_pr: n=15  RF mean=+0.0004  LR mean=+0.0000  p=0.804
+  label     (none   ) d_f1: n=15  RF mean=-0.0024  LR mean=-0.0239  p=0.000122
+  label     (none   ) d_pr: n=15  RF mean=-0.0179  LR mean=-0.0040  p=0.00116
+  format    (none   ) d_f1: n=15  RF mean=-0.0086  LR mean=-0.0005  p=0.107
+  format    (none   ) d_pr: n=15  RF mean=-0.0023  LR mean=+0.0001  p=0.169
 
-Wilcoxon sql_dedup vs py_dedup on pr_auc: n=45, mean diff=-0.0005, share identical=0.93, p=0.0833
+figure written: performance_change.png
